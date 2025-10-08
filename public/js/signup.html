@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriLink Signup</title>
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+</head>
+<body>
+  <h1>AgriLink Signup</h1>
+
+  <form id="signupForm">
+    <input type="text" id="name" placeholder="Name" required /><br><br>
+    <input type="email" id="email" placeholder="Email" required /><br><br>
+    <input type="password" id="password" placeholder="Password" required /><br><br>
+    <select id="role" title="Select your role" required>
+      <option value="buyer">Buyer</option>
+      <option value="farmer">Farmer</option>
+    </select><br><br>
+    <input type="text" id="location" placeholder="Location" required /><br><br>
+    <button type="submit">Sign Up</button>
+  </form>
+
+  <script>
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyAPC9jbUQtGpQtyfB4ERBrCC2iT6m77Oq4",
+      authDomain: "agrilink-ba888.firebaseapp.com",
+      projectId: "agrilink-ba888",
+      databaseURL: "https://agrilink-ba888-default-rtdb.firebaseio.com/"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+
+    const auth = firebase.auth();
+    const firestore = firebase.firestore();
+    const rtdb = firebase.database();
+
+    // Optional: use local emulators for testing
+    // auth.useEmulator("http://127.0.0.1:9099");
+    // firestore.useEmulator("127.0.0.1", 8080);
+    // rtdb.useEmulator("127.0.0.1", 9000);
+
+    // Signup function
+    async function signUpUser(email, password, name, role, location) {
+      try {
+        // Create user in Firebase Auth
+        const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+        const uid = userCredential.user.uid;
+
+        // Prepare user data
+        const userData = { name, email, role, location, createdAt: new Date().toISOString() };
+
+        // Save to Firestore
+        await firestore.collection("users").doc(uid).set(userData);
+
+        // Save to Realtime Database
+        await rtdb.ref("users/" + uid).set(userData);
+
+        alert("✅ User registered successfully!");
+        document.getElementById("signupForm").reset();
+      } catch (error) {
+        console.error("❌ Signup error:", error);
+        alert("Error: " + error.message);
+      }
+    }
+
+    // Handle form submit
+    document.getElementById("signupForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      signUpUser(
+        document.getElementById("email").value,
+        document.getElementById("password").value,
+        document.getElementById("name").value,
+        document.getElementById("role").value,
+        document.getElementById("location").value
+      );
+    });
+  </script>
+</body>
+</html>

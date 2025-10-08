@@ -1,0 +1,56 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  },
+  "functions": {
+    "source": "functions"
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "database": {
+    "rules": "database.rules.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "emulators": {
+    "auth": {
+      "port": 0
+    },
+    "functions": {
+      "port": 0
+    },
+    "firestore": {
+      "port": 0
+    },
+    "database": {
+      "port": 0
+    },
+    "hosting": {
+      "port": 0
+    },
+    "pubsub": {
+      "port": 0
+    },
+    "storage": {
+      "port": 0
+    },
+    "eventarc": {
+      "port": 0
+    },
+    "tasks": {
+      "port": 0
+    },
+    "ui": {
+      "enabled": true,
+      "port": 0
+    },
+    "singleProjectMode": true
+  }
+}

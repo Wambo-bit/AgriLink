@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriLink — Auth</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" defer src="js/auth.js"></script>
+</head>
+<body>
+  <main class="card auth-container">
+    <h2>Sign in / Sign up</h2>
+
+    <button id="googleBtn" class="btn">Continue with Google</button>
+
+    <hr class="section-separator">
+
+    <form id="emailSignUpForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter your password" required>
+      <label for="role">Role</label>
+      <select id="role" name="role" title="Role">
+        <option value="farmer">Farmer</option>
+        <option value="buyer">Buyer</option>
+      </select>
+      <button id="emailSignUpBtn" class="btn" type="submit">Create account</button>
+    </form>
+  </main>
+</body>
+</html>

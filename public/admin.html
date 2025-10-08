@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AgriLink — Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="admin-container">
+    <section class="card">
+      <h2>Market Prices</h2>
+      <form id="priceForm">
+        <label for="priceCrop">Crop</label><input id="priceCrop" name="crop" placeholder="e.g., Maize" required>
+        <label for="priceValue">Price (KES)</label><input id="priceValue" name="price" type="number" placeholder="e.g., 2500" required>
+        <label for="priceLocation">Location</label><input id="priceLocation" name="location" placeholder="e.g., Nakuru" required>
+        <button class="btn" type="submit">Save</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Verify Listings</h2>
+      <div id="pendingListings"></div>
+    </section>
+  </main>
+</body>
+</html>

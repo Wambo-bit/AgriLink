@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AgriLink — Farmer Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" defer src="js/farmer.js"></script>
+</head>
+<body>
+  <header class="nav"><div class="brand">AgriLink</div><a href="index.html">Home</a></header>
+  <main style="padding:1rem;">
+    <section class="card">
+      <h2>Post Produce</h2>
+      <form id="listingForm">
+        <label>Crop</label><input id="crop" required>
+        <label>Quantity (kg)</label><input id="quantity" type="number" required>
+        <label>Price (KES/kg)</label><input id="price" type="number" required>
+        <button class="btn" type="submit">Post Listing</button>
+      </form>
+      <div id="postStatus"></div>
+    </section>
+
+    <section class="card">
+      <h2>My Listings</h2>
+      <div id="myListings"></div>
+    </section>
+
+    <section class="card">
+      <h2>Market Prices</h2>
+      <canvas id="priceChart" width="400" height="200"></canvas>
+    </section>
+  </main>
+</body>
+</html>

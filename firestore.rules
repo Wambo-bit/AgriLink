@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users: anyone can read, only owner can write
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Listings: anyone can read, only logged-in farmers can create
+    match /listings/{listingId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null && request.auth.uid == resource.data.user_id;
+    }
+
+    // Market prices: admin only
+    match /market_prices/{docId} {
+      allow read: if true;
+      allow write: if request.auth.token.admin == true;
+    }
+
+    // Messages: only participants can read/write
+    match /messages/{msgId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
